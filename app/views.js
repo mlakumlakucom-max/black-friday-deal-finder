@@ -46,14 +46,14 @@ export function dealCards(shown) {
   return `<ul class="deals">${shown.map(card).join('')}</ul>`;
 }
 
-export function statsBar(all) {
-  const totalSaved = all.reduce((sum, d) => sum + savedOf(d), 0);
-  const maxOff = Math.max(...all.map(discountOf));
-  const newLows = all.filter((d) => d.signal === 'new-low').length;
+export function statsBar(shown) {
+  const totalSaved = shown.reduce((sum, d) => sum + savedOf(d), 0);
+  const maxOff = shown.length > 0 ? Math.max(...shown.map(discountOf)) : null;
+  const newLows = shown.filter((d) => d.signal === 'new-low').length;
   return `<ul class="stats">
-  <li><b>${all.length}</b><span>checked deals</span></li>
-  <li><b>${new Set(all.map((d) => d.store)).size}</b><span>stores</span></li>
-  <li><b>${maxOff}%</b><span>biggest discount</span></li>
+  <li><b>${shown.length}</b><span>checked deals</span></li>
+  <li><b>${new Set(shown.map((d) => d.store)).size}</b><span>stores</span></li>
+  <li><b>${maxOff === null ? '—' : `${maxOff}%`}</b><span>biggest discount</span></li>
   <li><b>${usd(Math.round(totalSaved))}</b><span>total savings</span></li>
   <li><b>${newLows}</b><span>new lows</span></li>
 </ul>`;
@@ -83,7 +83,7 @@ export function listPage(state, shown) {
   return `<section class="hero">
   <h1>Black Friday deals worth your money</h1>
   <p>${deals.length} real deals at ${STORES.length} stores, each price read and checked on 28 Nov 2026. Every deal carries an honest verdict: a new low, a strong price, or a routine sale — and the evidence for it.</p>
-  ${statsBar(deals)}
+  ${statsBar(shown)}
 </section>
 <div class="toolbar">
   <input type="search" id="q" placeholder="Search deals, stores, categories…" value="${escape(query)}" aria-label="Search deals">

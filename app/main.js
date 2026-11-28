@@ -10,7 +10,7 @@
 
 import { deals } from './data.js';
 import { filterDeals, sortDeals } from './filters.js';
-import { comparePage, dealCards, detailPage, listPage, missingPage, sourcesPage } from './views.js';
+import { comparePage, dealCards, detailPage, listPage, missingPage, sourcesPage, statsBar } from './views.js';
 
 const app = document.getElementById('app');
 
@@ -35,6 +35,7 @@ function renderList() {
   const refresh = () => {
     const shown = visibleDeals();
     results.innerHTML = dealCards(shown);
+    document.querySelector('.stats').outerHTML = statsBar(shown);
     count.textContent = `Showing ${shown.length} of ${deals.length} deals · sorted by ${document.getElementById('sort').selectedOptions[0].textContent}`;
   };
   q.addEventListener('input', () => {
